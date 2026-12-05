@@ -17451,34 +17451,45 @@
         }
 
         // tips sekali lihat
-        function buildTip() {
-          if (
-            !document.getElementById("planfab") ||
-            !document.getElementById("prepbtn")
-          )
-            return;
-          try {
-            if (document.getElementById("jn-tip")) return;
-          } catch (e) {}
-          var tip = document.createElement("div");
-          tip.id = "jn-tip";
-          tip.style.cssText =
-            "position:fixed;right:16px;bottom:84px;z-index:50;max-width:280px;background:var(--surface);border:1px solid var(--accent);border-radius:14px;padding:14px;box-shadow:0 14px 40px rgba(0,0,0,.35);font-size:13.5px";
-          tip.innerHTML =
-            '<b id="tip_h" style="display:block;margin-bottom:4px"></b>' +
-            '<span id="tip_p" style="color:var(--muted)"></span>' +
-            '<button id="tipx" style="margin-top:10px;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:6px 12px;cursor:pointer"></button>';
-          document.body.appendChild(tip);
-          fillTip();
-          document.getElementById("tipx").onclick = function () {
-            tip.remove();
-          };
-          setTimeout(function () {
-            if (tip.parentNode) {
-              tip.remove();
-            }
-          }, 12000);
-        }
+        function buildTip(){
+  if(!document.getElementById('planfab') || !document.getElementById('prepbtn')) return;
+  if(document.getElementById('jn-tip')) return;
+
+  var tip = document.createElement('div');
+  tip.id = 'jn-tip';
+  tip.style.cssText = [
+    'position:fixed',
+    'right:16px',
+    'bottom:84px',
+    'z-index:50',
+    'width:min(360px,calc(100% - 32px))',
+    'min-height:140px',
+    'display:flex',
+    'flex-direction:column',
+    'justify-content:space-between',
+    'gap:16px',
+    'background:var(--surface)',
+    'border:1px solid var(--accent)',
+    'border-radius:14px',
+    'padding:14px',
+    'box-shadow:0 14px 40px rgba(0,0,0,.35)',
+    'font-size:13.5px'
+  ].join(';');
+
+  tip.innerHTML =
+    '<div>'+
+      '<b id="tip_h" style="display:block;margin-bottom:4px"></b>'+
+      '<span id="tip_p" style="color:var(--muted)"></span>'+
+    '</div>'+
+    '<button id="tipx" style="align-self:flex-end;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:6px 14px;cursor:pointer"></button>';
+
+  document.body.appendChild(tip);
+  fillTip();
+
+  document.getElementById('tipx').onclick = function(){
+    tip.remove();
+  };
+}
         function fillTip() {
           var h = document.getElementById("tip_h");
           var p = document.getElementById("tip_p");
