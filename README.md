@@ -53,15 +53,15 @@ Saat ini proyek berjalan sebagai file statis. Kamu tidak memerlukan server khusu
 2. Buka folder proyek.
 
 3. Klik dua kali pada file index.html untuk membukanya di browser, atau jalankan local server (direkomendasikan):
-   # Jika menggunakan Python
+   * Jika menggunakan Python
 python -m http.server 8000
-# Jika menggunakan Node.js
+   * Jika menggunakan Node.js
 npx serve
 
 4. Buka http://localhost:8000 di browser.
 
-🤝 Berkontribusi
+## 🤝 Berkontribusi
 Karena proyek ini akan terus berkembang, saran, bug report, atau pull request sangat diterima! Silakan buat Issue terlebih dahulu jika ingin menambahkan fitur baru atau melaporkan masalah.
 
-📄 Lisensi
+## 📄 Lisensi
 Proyek ini dilisensikan di bawah MIT License.
